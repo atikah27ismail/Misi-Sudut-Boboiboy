@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KSSM Matematik Tingkatan 1: Kuasai Elemen Sudut</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        boboVoid: '#020617',
+                        boboDark: '#0f172a',
+                        boboNavy: '#1e3a8a',
+                        boboSky: '#38bdf8',
+                        boboElectric: '#0ea5e9',
+                        boboGold: '#facc15',
+                        boboOrange: '#f97316',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Backdrop biru-hitam kosmik ala BoBoiBoy untuk SEMUA halaman */
+        body {
+            background: linear-gradient(145deg, #020617 0%, #0b1936 38%, #0c4a6e 78%, #1e3a8a 100%);
+            min-height: 100vh;
+            background-attachment: fixed;
+            font-family: 'Inter', sans-serif;
+            color: #f8fafc;
+        }
+        .hero-pattern {
+            background-image:
+                radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px),
+                radial-gradient(rgba(250, 204, 21, 0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+        /* Panel frosted biru muda untuk teks HITAM berkejelasan tinggi di muka depan */
+        .frosted-light {
+            background: linear-gradient(135deg, rgba(224, 242, 254, 0.94) 0%, rgba(186, 230, 253, 0.92) 55%, rgba(125, 211, 252, 0.9) 100%);
+            backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 20px 45px -15px rgba(2, 6, 23, 0.75);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.86);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            box-shadow: 0 20px 45px -15px rgba(2, 6, 23, 0.85);
+        }
+        .glass-inner {
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+        .btn-glow {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(56, 189, 248, 0.45);
+        }
+        .btn-glow:active {
+            transform: translateY(0px);
+        }
+        .char-btn {
+            transition: all 0.2s ease;
+        }
+        .char-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 24px -8px rgba(14, 165, 233, 0.55);
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+        input[type="range"] {
+            accent-color: #38bdf8;
+        }
+    </style>
+</head>
+<body class="hero-pattern antialiased">
+
+    <!-- Top Navigation Bar (Shown on internal pages) -->
+    <header id="top-nav" class="hidden sticky top-0 z-40 bg-boboVoid/90 backdrop-blur-md border-b border-sky-400/25 text-white shadow-xl">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-blue-700 flex items-center justify-center font-display font-bold text-lg shadow-inner border border-sky-200/40">⚡</div>
+                <div>
+                    <h1 class="font-display font-bold text-sm sm:text-base leading-tight text-sky-100">Kuasai Elemen Sudut</h1>
+                    <p class="text-[11px] text-sky-300/90 leading-tight">Matematik T1 • Bab 9 (SP 9.3.2)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="nav-user-badge" class="hidden sm:inline-flex items-center gap-1.5 bg-sky-950/90 border border-sky-400/35 px-3 py-1 rounded-full text-xs font-medium text-sky-100">
+                    <span id="nav-user-name">Pelajar</span>
+                </span>
+                <button onclick="goHome()" class="px-3.5 py-1.5 rounded-xl bg-sky-600/80 hover:bg-sky-500 text-xs font-semibold transition border border-sky-300/30">
+                    Menu Utama
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Custom Toast / Alert Box -->
+    <div id="toast-container" class="fixed top-5 right-5 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-[60] bg-boboVoid/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-dark rounded-3xl max-w-sm w-full p-6 border border-red-400/40 text-center fade-in">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-red-500/20 text-red-400 flex items-center justify-center text-2xl border border-red-400/30">⚠️</div>
+            <h3 id="confirm-title" class="font-display font-bold text-lg text-white mb-1">Sahkan Tindakan</h3>
+            <p id="confirm-message" class="text-sm text-sky-100/80 mb-6">Adakah anda pasti mahu meneruskan?</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeConfirmModal(false)" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-100 font-semibold text-sm transition border border-slate-600">Batal</button>
+                <button onclick="closeConfirmModal(true)" class="flex-1 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition shadow-lg">Ya, Padam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- OVERLAY MODAL: PILIHAN WATAK + BORANG NAMA & KELAS        -->
+    <!-- ========================================================= -->
+    <div id="char-modal" class="hidden fixed inset-0 z-50 bg-boboVoid/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-dark rounded-3xl max-w-2xl w-full overflow-hidden border-2 border-sky-400/45 shadow-2xl fade-in relative">
+            <button onclick="closeCharModal()" aria-label="Tutup" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-red-600 text-white flex items-center justify-center font-bold border border-sky-300/30 transition">✕</button>
+
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Sebelah Kiri: Visual Watak -->
+                <div class="p-6 sm:p-8 flex flex-col items-center justify-center text-center bg-gradient-to-br from-sky-600/40 via-blue-900/60 to-slate-950 border-b md:border-b-0 md:border-r border-sky-400/25">
+                    <div class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-slate-950/60 border-2 border-sky-300/40 shadow-2xl flex items-center justify-center overflow-hidden p-3 float-anim">
+                        <div id="modal-char-svg" class="w-full h-full flex items-center justify-center"></div>
+                    </div>
+                    <h3 id="modal-char-name" class="font-display font-bold text-2xl text-white mt-4 tracking-wide">BoBoiBoy</h3>
+                    <span id="modal-char-tag" class="mt-1 px-3 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/35 text-xs font-semibold text-sky-200">Watak Pilihan</span>
+                </div>
+
+                <!-- Sebelah Kanan: Borang Nama & Kelas -->
+                <div class="p-6 sm:p-8 flex flex-col justify-center bg-slate-900/90">
+                    <div class="mb-5">
+                        <p class="text-xs font-bold uppercase tracking-wider text-sky-400">Mod Pelajar</p>
+                        <h4 class="font-display font-bold text-xl text-white mt-0.5">Lengkapkan Maklumat Pelajar</h4>
+                    </div>
+                    <form id="student-modal-form" class="space-y-4">
+                        <div>
+                            <label for="student-name-input" class="block text-xs font-bold text-sky-200 uppercase tracking-wide mb-1.5">Nama Pelajar</label>
+                            <input id="student-name-input" type="text" placeholder="Contoh: Atikah" class="w-full px-4 py-3 rounded-xl border-2 border-sky-500/40 bg-slate-950/80 text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none font-medium transition" required>
+                        </div>
+                        <div>
+                            <label for="student-class-input" class="block text-xs font-bold text-sky-200 uppercase tracking-wide mb-1.5">Kelas</label>
+                            <input id="student-class-input" type="text" placeholder="Contoh: 1 Amanah" class="w-full px-4 py-3 rounded-xl border-2 border-sky-500/40 bg-slate-950/80 text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none font-medium transition" required>
+                        </div>
+                        <button type="submit" class="w-full btn-glow py-3.5 px-5 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-sky-500 text-white font-display font-bold text-base shadow-lg border border-sky-300/40">
+                            🚀 Mula Misi!
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- OVERLAY MODAL: AKSES GURU MATEMATIK (TANPA DESCRIPTION)   -->
+    <!-- ========================================================= -->
+    <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-boboVoid/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-dark rounded-3xl max-w-sm w-full p-6 sm:p-7 border-2 border-amber-400/45 shadow-2xl fade-in relative">
+            <button onclick="closeTeacherModal()" aria-label="Tutup" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-slate-900/80 hover:bg-red-600 text-white flex items-center justify-center font-bold border border-amber-300/30 transition">✕</button>
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 mx-auto mb-2.5 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-boboVoid flex items-center justify-center text-2xl shadow-lg">👩‍🏫</div>
+                <h3 class="font-display font-bold text-xl text-white">Guru Matematik</h3>
+            </div>
+            <form id="teacher-login-form" class="space-y-4">
+                <div>
+                    <input id="teacher-name-input" type="text" placeholder="Contoh: Cikgu Atikah" class="w-full px-4 py-3 rounded-xl border-2 border-amber-400/40 bg-slate-950/85 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none font-medium transition" required>
+                </div>
+                <button type="submit" class="w-full btn-glow py-3 px-5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-boboVoid font-display font-bold text-base shadow-lg">
+                    Masuk
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ===================================================== -->
+        <!-- VIEW 1: PAGE MUKA DEPAN (TEKS HITAM JELAS DI ATAS)    -->
+        <!-- ===================================================== -->
+        <section id="view-landing" class="fade-in space-y-6">
+            <!-- Panel Frosted Biru Muda: Dari Pilih Watak hingga ke atas menggunakan TEKS HITAM -->
+            <div class="frosted-light rounded-3xl p-5 sm:p-7 text-black space-y-6">
+                <!-- Top Bar with Guru Matematik Button -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="inline-flex items-center gap-2 bg-white/70 border border-sky-900/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-black shadow-sm">
+                        <span>⚡</span> KSSM Matematik Tingkatan 1: Kuasai Elemen Sudut
+                    </div>
+                    <button onclick="openTeacherModal()" class="btn-glow px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-black font-display font-bold text-sm shadow-lg border-2 border-amber-600/30 flex items-center gap-2">
+                        👩‍🏫 Guru Matematik
+                    </button>
+                </div>
+
+                <!-- Hero Header (Black Text) -->
+                <div class="text-center space-y-2 pt-1">
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-black">
+                        Selamat Datang ke Misi Sudut
+                    </h1>
+                    <p class="text-black/85 text-sm sm:text-base font-medium max-w-2xl mx-auto">
+                        Pilih watak pilihan anda di bawah untuk memulakan pengembaraan sudut sisi empat!
+                    </p>
+                </div>
+
+                <!-- 10 Character Selection Grid -->
+                <div class="pt-2 border-t border-sky-900/15">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <h2 class="font-display font-bold text-lg sm:text-xl text-black flex items-center gap-2">
+                            <span>🛡️</span> Pilih Watak Anda (Mod Pelajar)
+                        </h2>
+                        <span class="text-xs font-semibold text-black/75 hidden sm:inline">Tekan mana-mana watak untuk daftar masuk</span>
+                    </div>
+                    <div id="char-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                        <!-- Rendered dynamically by JS (10 characters) -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- DSKP Info Card -->
+            <div class="glass-dark rounded-3xl p-5 sm:p-7 border border-sky-400/30">
+                <div class="flex items-center gap-3 mb-4 pb-3 border-b border-sky-400/20">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-700 text-white flex items-center justify-center text-xl shadow-md">📘</div>
+                    <div>
+                        <h2 class="font-display font-bold text-lg sm:text-xl text-white">Maklumat DSKP & Standard Pembelajaran</h2>
+                        <p class="text-xs text-sky-300/80">Dokumen Standard Kurikulum dan Pentaksiran (KSSM)</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                    <div class="glass-inner rounded-2xl p-3.5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Mata Pelajaran</p>
+                        <p class="font-bold text-white mt-0.5">Matematik</p>
+                    </div>
+                    <div class="glass-inner rounded-2xl p-3.5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Tingkatan</p>
+                        <p class="font-bold text-white mt-0.5">Tingkatan 1</p>
+                    </div>
+                    <div class="glass-inner rounded-2xl p-3.5 md:col-span-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Tajuk</p>
+                        <p class="font-bold text-white mt-0.5">Bab 9: Poligon Asas (Sifat Sisi Empat dan Sudut)</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-blue-950/60 border border-sky-400/25 rounded-2xl p-4">
+                        <p class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1.5">Standard Kandungan (SK)</p>
+                        <p class="text-sm font-semibold text-white">9.3 Sifat sisi empat dan sudut pedalaman serta sudut peluaran sisi empat.</p>
+                    </div>
+                    <div class="bg-indigo-950/60 border border-indigo-400/30 rounded-2xl p-4">
+                        <p class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1.5">Standard Pembelajaran (SP)</p>
+                        <p class="text-sm font-semibold text-white mb-1">9.3.2 Membuat dan mengesahkan konjektur tentang:</p>
+                        <ul class="text-xs sm:text-sm text-sky-100/90 space-y-1 list-disc list-inside">
+                            <li><strong>(i)</strong> hasil tambah sudut pedalaman suatu sisi empat,</li>
+                            <li><strong>(ii)</strong> hasil tambah sudut pedalaman dan sudut peluaran bersebelahan suatu sisi empat, dan</li>
+                            <li><strong>(iii)</strong> hubungan antara sudut yang bertentangan dalam segi empat selari.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="text-center text-sky-300/70 text-xs pb-4">
+                KSSM Matematik Tingkatan 1 • Bab 9: Poligon Asas (Aktiviti Penerokaan 5 & Contoh 5)
+            </footer>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 2: PAGE 2 MOOD MURID (NOTA & SIMULASI)           -->
+        <!-- ===================================================== -->
+        <section id="view-notes" class="hidden fade-in space-y-6">
+            <!-- Greeting Banner -->
+            <div class="glass-dark rounded-3xl p-5 sm:p-6 border border-sky-400/35 flex flex-col sm:flex-row items-center gap-4 justify-between">
+                <div class="flex items-center gap-4">
+                    <div id="notes-char-badge" class="w-16 h-16 shrink-0 rounded-2xl bg-slate-950/80 border-2 border-sky-400/50 flex items-center justify-center p-1.5 shadow-lg float-anim"></div>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-boboGold"><span id="notes-char-name">BoBoiBoy</span> • <span id="notes-student-class">Kelas</span></p>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-white">
+                            Selamat Datang, <span id="notes-student-name" class="text-boboSky">Pelajar</span>!
+                        </h2>
+                        <p class="text-sm text-sky-100/80">Jom ulang kaji 3 konjektur utama sudut sisi empat sebelum memulakan kuiz 10 soalan!</p>
+                    </div>
+                </div>
+                <button onclick="startQuiz()" class="btn-glow shrink-0 w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-boboVoid font-display font-bold shadow-md">
+                    Teruskan ke Kuiz ⚡
+                </button>
+            </div>
+
+            <!-- 3 Core Concepts Cards (SP 9.3.2) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- Concept (i): 360° -->
+                <div class="glass-dark rounded-3xl p-5 border-t-4 border-sky-400 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-400/30 font-bold text-xs">Konjektur (i)</span>
+                        <span class="font-display font-bold text-lg text-sky-300">360°</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Sudut Pedalaman Sisi Empat</h3>
+                    <p class="text-xs sm:text-sm text-sky-100/80 mb-3">
+                        Hasil tambah semua sudut pedalaman suatu sisi empat sentiasa ialah <strong class="text-boboGold">360°</strong>.
+                    </p>
+                    <div class="bg-slate-950/70 rounded-2xl p-3 border border-sky-400/20 my-auto flex justify-center">
+                        <svg viewBox="0 0 240 150" class="w-full max-w-[240px] h-auto">
+                            <polygon points="55,25 180,45 155,125 35,125" fill="#0c4a6e" fill-opacity="0.55" stroke="#38bdf8" stroke-width="2.5"/>
+                            <path d="M 55 25 L 75 28 A 20 20 0 0 1 51 44 Z" fill="#c084fc" opacity="0.75"/>
+                            <path d="M 180 45 L 161 42 A 20 20 0 0 0 174 64 Z" fill="#fb7185" opacity="0.75"/>
+                            <path d="M 155 125 L 161 106 A 20 20 0 0 0 135 125 Z" fill="#38bdf8" opacity="0.8"/>
+                            <path d="M 35 125 L 55 125 A 20 20 0 0 0 39 106 Z" fill="#34d399" opacity="0.75"/>
+                            <text x="68" y="48" font-size="13" font-weight="bold" fill="#f3e8ff">a</text>
+                            <text x="148" y="64" font-size="13" font-weight="bold" fill="#ffe4e6">d</text>
+                            <text x="128" y="114" font-size="13" font-weight="bold" fill="#e0f2fe">c</text>
+                            <text x="56" y="114" font-size="13" font-weight="bold" fill="#d1fae5">b</text>
+                        </svg>
+                    </div>
+                    <div class="mt-3 bg-sky-600/90 text-white rounded-xl py-2 px-3 text-center font-display font-bold text-sm border border-sky-300/30">
+                        a + b + c + d = 360°
+                    </div>
+                </div>
+
+                <!-- Concept (ii): 180° -->
+                <div class="glass-dark rounded-3xl p-5 border-t-4 border-amber-400 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30 font-bold text-xs">Konjektur (ii)</span>
+                        <span class="font-display font-bold text-lg text-amber-300">180°</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Pedalaman & Peluaran Bersebelahan</h3>
+                    <p class="text-xs sm:text-sm text-sky-100/80 mb-3">
+                        Hasil tambah sudut pedalaman dan sudut peluaran bersebelahan ialah <strong class="text-boboGold">180°</strong> (satu garis lurus).
+                    </p>
+                    <div class="bg-slate-950/70 rounded-2xl p-3 border border-amber-400/20 my-auto flex justify-center">
+                        <svg viewBox="0 0 240 150" class="w-full max-w-[240px] h-auto">
+                            <line x1="15" y1="120" x2="225" y2="120" stroke="#94a3b8" stroke-width="2.5"/>
+                            <polygon points="45,35 165,45 140,120 25,120" fill="#78350f" fill-opacity="0.45" stroke="#fbbf24" stroke-width="2.2"/>
+                            <path d="M 140 120 L 147 98 A 23 23 0 0 0 117 120 Z" fill="#38bdf8" opacity="0.8"/>
+                            <path d="M 140 120 L 163 120 A 23 23 0 0 0 147 98 Z" fill="#facc15" opacity="0.9"/>
+                            <text x="122" y="108" font-size="13" font-weight="bold" fill="#ffffff">c</text>
+                            <text x="155" y="110" font-size="13" font-weight="bold" fill="#fef08a">e</text>
+                            <text x="180" y="136" font-size="10" font-weight="600" fill="#cbd5e1">garis lurus</text>
+                        </svg>
+                    </div>
+                    <div class="mt-3 bg-amber-500 text-boboVoid rounded-xl py-2 px-3 text-center font-display font-bold text-sm">
+                        c + e = 180°
+                    </div>
+                </div>
+
+                <!-- Concept (iii): Parallelogram opposite angles -->
+                <div class="glass-dark rounded-3xl p-5 border-t-4 border-indigo-400 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-bold text-xs">Konjektur (iii)</span>
+                        <span class="font-display font-bold text-lg text-indigo-300">Sama Besar</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Sudut Bertentangan Segi Empat Selari</h3>
+                    <p class="text-xs sm:text-sm text-sky-100/80 mb-3">
+                        Dalam segi empat selari (atau rombus), sudut yang bertentangan adalah <strong class="text-boboGold">sama besar</strong>.
+                    </p>
+                    <div class="bg-slate-950/70 rounded-2xl p-3 border border-indigo-400/20 my-auto flex justify-center">
+                        <svg viewBox="0 0 240 150" class="w-full max-w-[240px] h-auto">
+                            <polygon points="70,35 200,35 165,120 35,120" fill="#312e81" fill-opacity="0.55" stroke="#818cf8" stroke-width="2.5"/>
+                            <path d="M 35 120 L 58 120 A 23 23 0 0 0 43 99 Z" fill="#fb7185" opacity="0.8"/>
+                            <path d="M 200 35 L 177 35 A 23 23 0 0 0 192 56 Z" fill="#fb7185" opacity="0.8"/>
+                            <path d="M 165 120 L 173 99 A 23 23 0 0 0 142 120 Z" fill="#38bdf8" opacity="0.8"/>
+                            <path d="M 70 35 L 62 56 A 23 23 0 0 0 93 35 Z" fill="#38bdf8" opacity="0.8"/>
+                            <text x="52" y="109" font-size="13" font-weight="bold" fill="#ffe4e6">p</text>
+                            <text x="172" y="54" font-size="13" font-weight="bold" fill="#ffe4e6">r</text>
+                            <text x="142" y="108" font-size="13" font-weight="bold" fill="#e0f2fe">q</text>
+                            <text x="77" y="54" font-size="13" font-weight="bold" fill="#e0f2fe">s</text>
+                        </svg>
+                    </div>
+                    <div class="mt-3 bg-indigo-600 text-white rounded-xl py-2 px-3 text-center font-display font-bold text-sm border border-indigo-400/30">
+                        p = r &nbsp;&nbsp;|&nbsp;&nbsp; q = s
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Slider Simulation -->
+            <div class="glass-dark rounded-3xl p-5 sm:p-6 border border-sky-400/30">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-[11px] font-bold uppercase tracking-wide">Simulasi Interaktif (Aktiviti Penerokaan 5)</span>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-white mt-1">Uji Sudut Segi Empat Selari Bersama Ying & Feng</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="bg-slate-950/80 border border-sky-400/25 rounded-2xl p-4 flex justify-center">
+                        <svg id="sim-svg" viewBox="0 0 320 180" class="w-full max-w-[320px] h-auto">
+                            <line x1="20" y1="145" x2="305" y2="145" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+                            <polygon id="sim-poly" points="85,40 245,40 215,145 55,145" fill="#0284c7" fill-opacity="0.35" stroke="#38bdf8" stroke-width="3"/>
+                            <path id="sim-ext-arc" d="M 215 145 L 245 145 A 30 30 0 0 0 223 116 Z" fill="#facc15" opacity="0.85"/>
+                            <text id="sim-text-p" x="62" y="132" font-size="13" font-weight="bold" fill="#e0f2fe">p = 70°</text>
+                            <text id="sim-text-r" x="186" y="60" font-size="13" font-weight="bold" fill="#e0f2fe">r = 70°</text>
+                            <text id="sim-text-q" x="155" y="132" font-size="13" font-weight="bold" fill="#7dd3fc">q = 110°</text>
+                            <text id="sim-text-s" x="93" y="60" font-size="13" font-weight="bold" fill="#7dd3fc">s = 110°</text>
+                            <text id="sim-text-ext" x="236" y="136" font-size="13" font-weight="bold" fill="#fde047">e = 70°</text>
+                        </svg>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-sky-100 mb-1">
+                                <span>Seret untuk ubah Sudut p:</span>
+                                <span id="sim-slider-val" class="text-boboGold">70°</span>
+                            </div>
+                            <input id="sim-angle-slider" type="range" min="40" max="140" value="70" class="w-full h-2.5 bg-slate-800 rounded-lg cursor-pointer">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-center">
+                            <div class="glass-inner rounded-xl p-3 border border-sky-400/30">
+                                <p class="text-[11px] font-bold text-sky-300 uppercase">Jumlah Pedalaman</p>
+                                <p id="sim-sum-int" class="font-display font-bold text-lg text-white">360°</p>
+                                <p id="sim-formula-int" class="text-[11px] text-sky-200/70">70+110+70+110</p>
+                            </div>
+                            <div class="glass-inner rounded-xl p-3 border border-amber-400/30">
+                                <p class="text-[11px] font-bold text-amber-300 uppercase">Pedalaman + Peluaran</p>
+                                <p id="sim-sum-ext" class="font-display font-bold text-lg text-white">180°</p>
+                                <p id="sim-formula-ext" class="text-[11px] text-amber-200/70">q(110°) + e(70°)</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-sky-100/90 bg-sky-950/70 border border-sky-400/25 rounded-xl p-3">
+                            💡 <strong>Perhatikan!</strong> Walaupun bentuk segi empat berubah, jumlah sudut pedalaman tetap <strong class="text-boboGold">360°</strong>, pasangan garis lurus tetap <strong class="text-boboGold">180°</strong>, dan sudut bertentangan (<em>p=r, q=s</em>) sentiasa sama besar!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bonus Shapes Card -->
+            <div class="glass-dark rounded-3xl p-5 sm:p-6 border border-sky-400/30">
+                <h3 class="font-display font-bold text-lg text-white mb-3">🌟 Bonus: Kenali Bentuk Sisi Empat Lain</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-center">
+                    <div class="glass-inner rounded-2xl p-3">
+                        <div class="text-2xl mb-1 text-sky-300">▭</div>
+                        <p class="font-bold text-xs text-white">Segi Empat Tepat</p>
+                        <p class="text-[11px] text-sky-200/70 mt-0.5">Semua sudut 90°</p>
+                    </div>
+                    <div class="glass-inner rounded-2xl p-3">
+                        <div class="text-2xl mb-1 text-sky-300">▢</div>
+                        <p class="font-bold text-xs text-white">Segi Empat Sama</p>
+                        <p class="text-[11px] text-sky-200/70 mt-0.5">4 sisi sama & 90°</p>
+                    </div>
+                    <div class="glass-inner rounded-2xl p-3">
+                        <div class="text-2xl mb-1 text-indigo-300">◇</div>
+                        <p class="font-bold text-xs text-white">Rombus</p>
+                        <p class="text-[11px] text-sky-200/70 mt-0.5">Sudut bertentangan sama</p>
+                    </div>
+                    <div class="glass-inner rounded-2xl p-3">
+                        <div class="text-2xl mb-1 text-amber-300">🪁</div>
+                        <p class="font-bold text-xs text-white">Lelayang</p>
+                        <p class="text-[11px] text-sky-200/70 mt-0.5">1 pasang sudut sama</p>
+                    </div>
+                    <div class="glass-inner rounded-2xl p-3 col-span-2 sm:col-span-1">
+                        <div class="text-2xl mb-1 text-emerald-300">⏢</div>
+                        <p class="font-bold text-xs text-white">Trapezium</p>
+                        <p class="text-[11px] text-sky-200/70 mt-0.5">1 pasang sisi selari</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Button to Quiz -->
+            <div class="text-center pb-4">
+                <button onclick="startQuiz()" class="btn-glow px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500 text-boboVoid font-display font-bold text-lg shadow-xl border-2 border-yellow-200">
+                    ⚡ Teruskan ke Kuiz Interaktif (10 Soalan)!
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 3: INTERACTIVE QUIZ (10 SOALAN)                  -->
+        <!-- ===================================================== -->
+        <section id="view-quiz" class="hidden fade-in max-w-3xl mx-auto space-y-5">
+            <!-- Quiz Active Container -->
+            <div id="quiz-active-box" class="glass-dark rounded-3xl p-5 sm:p-7 border-2 border-sky-400/35">
+                <!-- Progress header -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span id="quiz-progress-text" class="text-xs sm:text-sm font-bold text-sky-300">Soalan 1 / 10</span>
+                    <span id="quiz-score-live" class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-boboGold font-bold text-xs">Skor: 0</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mb-5">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-blue-500 transition-all duration-300" style="width: 10%;"></div>
+                </div>
+
+                <!-- Question topic badge -->
+                <div id="quiz-char-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-xs font-bold text-sky-200 mb-3">
+                    ⚡ Misi BoBoiBoy
+                </div>
+
+                <!-- Question text -->
+                <h3 id="quiz-question-text" class="font-display font-bold text-lg sm:text-xl text-white mb-4 leading-snug">
+                    Soalan akan dipaparkan di sini...
+                </h3>
+
+                <!-- Inline SVG Diagram -->
+                <div id="quiz-diagram-box" class="hidden bg-slate-950/80 border border-sky-400/25 rounded-2xl p-4 mb-5 flex justify-center"></div>
+
+                <!-- Answer area -->
+                <div id="quiz-answer-area" class="space-y-3 mb-4"></div>
+
+                <!-- Instant Feedback Box -->
+                <div id="quiz-feedback" class="hidden rounded-2xl p-4 mb-4 border-l-4">
+                    <p id="quiz-feedback-title" class="font-display font-bold text-base mb-1"></p>
+                    <p id="quiz-feedback-steps" class="text-xs sm:text-sm text-sky-100 whitespace-pre-line"></p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap gap-3 justify-between items-center pt-2">
+                    <button onclick="showView('view-notes')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-100 font-semibold text-xs sm:text-sm transition border border-slate-600">
+                        ← Lihat Nota
+                    </button>
+                    <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden btn-glow px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-display font-bold text-sm sm:text-base shadow-md">
+                        Soalan Seterusnya →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Result Summary Box (Nama Pelajar + Ikon Watak Pilihan, TIADA 'Ejen BoBoiBoy') -->
+            <div id="quiz-result-box" class="hidden glass-dark rounded-3xl p-6 sm:p-8 border-2 border-yellow-400/50 text-center space-y-5">
+                <div id="result-char-icon" class="w-24 h-24 mx-auto rounded-3xl bg-slate-950/80 border-4 border-sky-400 flex items-center justify-center p-2 shadow-xl float-anim"></div>
+                <div>
+                    <p id="result-student-name" class="font-display font-bold text-2xl sm:text-3xl text-boboSky">Nama Pelajar</p>
+                    <h2 id="result-badge-title" class="font-display text-xl sm:text-2xl font-bold text-white mt-2">TAHNIAH ANDA BERJAYA!</h2>
+                    <p id="result-student-msg" class="text-sm text-sky-100/85 mt-1">Rekod markah anda telah disimpan untuk semakan guru.</p>
+                </div>
+
+                <div class="max-w-xs mx-auto glass-inner border-2 border-sky-400/35 rounded-2xl p-4">
+                    <p class="text-xs font-bold text-sky-300 uppercase">Skor Keseluruhan</p>
+                    <p id="result-score-text" class="font-display text-4xl font-bold text-boboGold my-1">10 / 10</p>
+                    <p id="result-percent-text" class="text-sm font-semibold text-sky-100">100%</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                    <button onclick="startQuiz()" class="btn-glow px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-display font-bold shadow-md">
+                        🔄 Ulang Kuiz
+                    </button>
+                    <button onclick="goHome()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-display font-bold transition border border-slate-600">
+                        🏠 Menu Utama
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 4: TEACHER DASHBOARD                             -->
+        <!-- ===================================================== -->
+        <section id="view-teacher" class="hidden fade-in space-y-6">
+            <div class="glass-dark rounded-3xl p-5 sm:p-6 border border-amber-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-boboVoid flex items-center justify-center text-2xl shadow-md">👩‍🏫</div>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Papan Pemuka Guru Matematik</p>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-white">
+                            Selamat Datang, <span id="teacher-display-name" class="text-boboGold">Cikgu</span>!
+                        </h2>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="exportCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm transition">
+                        📥 Eksport CSV
+                    </button>
+                    <button onclick="promptResetRecords()" class="px-4 py-2.5 rounded-xl bg-red-600/25 hover:bg-red-600/40 text-red-300 border border-red-400/40 font-semibold text-xs sm:text-sm transition">
+                        🗑️ Reset Rekod
+                    </button>
+                    <button onclick="goHome()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs sm:text-sm transition border border-slate-600">
+                        Log Keluar
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="glass-dark rounded-2xl p-5 border-l-4 border-sky-400">
+                    <p class="text-xs font-bold text-sky-300 uppercase">Jumlah Pelajar Masuk</p>
+                    <p id="stat-total" class="font-display text-3xl font-bold text-white mt-1">0</p>
+                </div>
+                <div class="glass-dark rounded-2xl p-5 border-l-4 border-emerald-400">
+                    <p class="text-xs font-bold text-emerald-300 uppercase">Selesai Kuiz</p>
+                    <p id="stat-completed" class="font-display text-3xl font-bold text-emerald-400 mt-1">0</p>
+                </div>
+                <div class="glass-dark rounded-2xl p-5 border-l-4 border-amber-400">
+                    <p class="text-xs font-bold text-amber-300 uppercase">Purata Markah</p>
+                    <p id="stat-average" class="font-display text-3xl font-bold text-boboGold mt-1">0%</p>
+                </div>
+            </div>
+
+            <div class="glass-dark rounded-3xl p-5 sm:p-6 border border-sky-400/30 overflow-hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <h3 class="font-display font-bold text-lg text-white">Rekod Aktiviti & Markah Pelajar</h3>
+                    <input id="teacher-search" type="text" placeholder="Cari nama, kelas atau watak..." class="px-3.5 py-2 rounded-xl border border-sky-400/35 bg-slate-950/80 text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none text-sm w-full sm:w-64">
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-sky-400/25">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-sky-950/90 text-sky-200 font-bold text-xs uppercase border-b border-sky-400/25">
+                            <tr>
+                                <th class="px-4 py-3">#</th>
+                                <th class="px-4 py-3">Nama Pelajar</th>
+                                <th class="px-4 py-3">Kelas</th>
+                                <th class="px-4 py-3">Watak</th>
+                                <th class="px-4 py-3">Masa</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="px-4 py-3 text-right">Markah</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-table-body" class="divide-y divide-sky-400/15 bg-slate-900/60">
+                        </tbody>
+                    </table>
+                </div>
+                <p id="teacher-empty-msg" class="hidden text-center text-sky-200/70 text-sm py-8">
+                    Belum ada rekod pelajar. Pilih watak di halaman utama untuk mula merekod.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // ============================================================
+        // 10 WATAK BOBOIBOY (SVG Avatar Unik)
+        // ============================================================
+        const CHARACTERS = [
+            {
+                id: 'boboiboy', name: 'BoBoiBoy', color: 'from-orange-500 to-sky-600', ring: 'border-orange-500', tag: 'Kuasa Elemen',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="54" fill="#0f172a" stroke="#f97316" stroke-width="4"/><path d="M22 52 C22 24, 98 24, 98 52 Z" fill="#f97316"/><path d="M60 28 L53 43 L62 43 L56 54 L70 39 L61 39 Z" fill="#facc15"/><circle cx="60" cy="66" r="24" fill="#fde68a"/><circle cx="51" cy="64" r="3.5" fill="#0f172a"/><circle cx="69" cy="64" r="3.5" fill="#0f172a"/><path d="M51 75 Q60 83 69 75" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="42" y="88" width="36" height="16" rx="6" fill="#ea580c"/></svg>`
+            },
+            {
+                id: 'gopal', name: 'Gopal', color: 'from-emerald-500 to-yellow-500', ring: 'border-emerald-500', tag: 'Kuasa Molekul',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="54" fill="#0f172a" stroke="#10b981" stroke-width="4"/><circle cx="60" cy="60" r="28" fill="#d97706"/><path d="M32 48 Q60 32 88 48" stroke="#ef4444" stroke-width="7" fill="none"/><path d="M33 48 Q60 35 87 48" stroke="#ffffff" stroke-width="2" fill="none"/><circle cx="50" cy="58" r="3.5" fill="#0f172a"/><circle cx="70" cy="58" r="3.5" fill="#0f172a"/><path d="M46 70 Q60 84 74 70" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="38" y="86" width="44" height="18" rx="7" fill="#16a34a"/></svg>`
+            },
+            {
+                id: 'tokabah', name: 'Tok Abah', color: 'from-blue-500 to-amber-500', ring: 'border-blue-500', tag: 'Kokotiam',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="54" fill="#0f172a" stroke="#60a5fa" stroke-width="4"/><circle cx="32" cy="64" r="9" fill="#f59e0b"/><circle cx="88" cy="64" r="9" fill="#f59e0b"/><circle cx="60" cy="62" r="25" fill="#f59e0b"/><path d="M35 45 Q60 22 85 45 Z" fill="#cbd5e1"/><circle cx="51" cy="60" r="3" fill="#0f172a"/><circle cx="69" cy="60" r="3" fill="#0f172a"/><rect x="44" y="54" width="14" height="11" rx="3" fill="none" stroke="#1e293b" stroke-width="2"/><rect x="62" y="54" width="14" height="11" rx="3" fill="none" stroke="#1e293b" stroke-width="2"/><path d="M50 74 Q60 81 70 74" stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="40" y="86" width="40" height="18" rx="6" fill="#4f46e5"/></svg>`
+            },
+            {
+                id: 'ying', name: 'Ying', color: 'from-sky-400 to-yellow-400', ring: 'border-sky-500', tag: 'Kuasa Masa',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="54" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/><circle cx="60" cy="64" r="24" fill="#fde68a"/><path d="M34 50 C34 22, 86 22, 86 50 Z" fill="#38bdf8"/><rect x="33" y="44" width="54" height="11" rx="5" fill="#facc15"/><circle cx="33" cy="64" r="7" fill="#1e293b"/><circle cx="87" cy="64" r="7" fill="#1e293b"/><circle cx="51" cy="64" r="3.5" fill="#0f172a"/><circle cx="69" cy="64" r="3.5" fill="#0f172a"/><path d="M49 74 Q60 83 71 74" stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 'yaya', name: 'Yaya', color: 'from-pink-500 to-purple-500', ring: 'border-pink-500', tag: 'Kuasa Graviti',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="54" fill="#0f172a" stroke="#f472b6" stroke-width="4"/><path d="M30 62 C30 22, 90 22, 90 62 L95 92 L25 92 Z" fill="#f472b6"/><circle cx="60" cy="64" r="22" fill="#fde68a"/><rect x="38" y="34" width="44" height="12" rx="6" fill="#fbcfe8"/><circle cx="51" cy="63" r="3.5" fill="#0f172a"/><circle cx="69" cy="63" r="3.5" fill="#0f172a"/><path d="M51 73 Q60 81 69 73" stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 'adudu', name: 'Adudu', color: 'from-emerald-500 to-teal-600', ring: 'border-emerald-500', tag: 'Kapten Koko',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="54" fill="#0f172a" stroke="#34d399" stroke-width="4"/><line x1="46" y1="38" x2="36" y2="20" stroke="#10b981" stroke-width="4"/><circle cx="36" cy="20" r="4" fill="#34d399"/><line x1="74" y1="38" x2="84" y2="20" stroke="#10b981" stroke-width="4"/><circle cx="84" cy="20" r="4" fill="#34d399"/><rect x="34" y="36" width="52" height="44" rx="10" fill="#10b981"/><polygon points="44,54 54,58 44,60" fill="#0f172a"/><polygon points="76,54 66,58 76,60" fill="#0f172a"/><path d="M48 70 Q60 76 72 70" stroke="#0f172a" stroke-width="3" fill="none"/><rect x="42" y="82" width="36" height="16" rx="6" fill="#f97316"/></svg>`
+            },
+            {
+                id: 'feng', name: 'Feng', color: 'from-indigo-600 to-rose-600', ring: 'border-indigo-500', tag: 'Kuasa Bayang',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="54" fill="#0f172a" stroke="#818cf8" stroke-width="4"/><polygon points="30,52 45,22 60,36 75,20 90,52" fill="#1e1b4b"/><circle cx="60" cy="64" r="23" fill="#fde68a"/><rect x="39" y="57" width="18" height="11" rx="3" fill="#312e81" opacity="0.85"/><rect x="63" y="57" width="18" height="11" rx="3" fill="#312e81" opacity="0.85"/><line x1="57" y1="62" x2="63" y2="62" stroke="#1e293b" stroke-width="2"/><path d="M52 76 L68 74" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/><rect x="40" y="86" width="40" height="16" rx="6" fill="#be123c"/></svg>`
+            },
+            {
+                id: 'papazola', name: 'Papa Zola', color: 'from-blue-600 to-red-500', ring: 'border-red-500', tag: 'Kebenaran!',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="54" fill="#0f172a" stroke="#ef4444" stroke-width="4"/><circle cx="60" cy="60" r="26" fill="#fde68a"/><rect x="34" y="44" width="52" height="14" rx="7" fill="#ef4444"/><circle cx="49" cy="51" r="4" fill="#ffffff"/><circle cx="71" cy="51" r="4" fill="#ffffff"/><circle cx="49" cy="51" r="2" fill="#0f172a"/><circle cx="71" cy="51" r="2" fill="#0f172a"/><path d="M40 69 Q60 80 80 69" stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="38" y="85" width="44" height="18" rx="6" fill="#2563eb"/><rect x="51" y="90" width="18" height="12" rx="3" fill="#facc15"/><text x="60" y="100" text-anchor="middle" font-size="10" font-weight="bold" fill="#b91c1c">P</text></svg>`
+            },
+            {
+                id: 'prob', name: 'Prob', color: 'from-purple-600 to-slate-600', ring: 'border-purple-500', tag: 'Robot Tempuri',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="54" fill="#0f172a" stroke="#a855f7" stroke-width="4"/><line x1="60" y1="42" x2="72" y2="20" stroke="#94a3b8" stroke-width="3"/><ellipse cx="60" cy="66" rx="34" ry="22" fill="#581c87" stroke="#c084fc" stroke-width="2.5"/><ellipse cx="60" cy="58" rx="22" ry="12" fill="#7e22ce"/><polygon points="44,58 55,61 44,64" fill="#ef4444"/><polygon points="76,58 65,61 76,64" fill="#ef4444"/><rect x="34" y="68" width="52" height="5" rx="2" fill="#f8fafc"/></svg>`
+            },
+            {
+                id: 'ocobot', name: 'Ocobot', color: 'from-yellow-400 to-sky-500', ring: 'border-yellow-500', tag: 'Sfera Kuasa',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="54" fill="#0f172a" stroke="#facc15" stroke-width="4"/><line x1="46" y1="36" x2="36" y2="22" stroke="#facc15" stroke-width="5" stroke-linecap="round"/><line x1="74" y1="36" x2="84" y2="22" stroke="#facc15" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="62" r="28" fill="#facc15" stroke="#1e293b" stroke-width="3"/><rect x="38" y="48" width="44" height="26" rx="12" fill="#020617"/><ellipse cx="50" cy="61" rx="7" ry="4" fill="#38bdf8"/><ellipse cx="70" cy="61" rx="7" ry="4" fill="#38bdf8"/></svg>`
+            }
+        ];
+
+        function renderCharGrid() {
+            const grid = document.getElementById('char-grid');
+            grid.innerHTML = '';
+            CHARACTERS.forEach(ch => {
+                const btn = document.createElement('button');
+                btn.className = `char-btn rounded-2xl p-3 bg-gradient-to-br ${ch.color} text-white border-2 ${ch.ring} shadow-lg flex flex-col items-center gap-1.5 font-display font-bold text-sm`;
+                btn.innerHTML = `
+                    <div class="w-12 h-12 rounded-xl bg-slate-950/60 p-1 flex items-center justify-center border border-white/30">${ch.svg}</div>
+                    <span>${ch.name}</span>
+                `;
+                btn.onclick = () => openCharModal(ch);
+                grid.appendChild(btn);
+            });
+        }
+
+        let selectedChar = CHARACTERS[0];
+
+        function openCharModal(ch) {
+            selectedChar = ch;
+            document.getElementById('modal-char-name').textContent = ch.name;
+            document.getElementById('modal-char-tag').textContent = ch.tag;
+            document.getElementById('modal-char-svg').innerHTML = ch.svg;
+            document.getElementById('student-name-input').value = '';
+            document.getElementById('student-class-input').value = '';
+            document.getElementById('char-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('student-name-input').focus(), 120);
+        }
+
+        function closeCharModal() {
+            document.getElementById('char-modal').classList.add('hidden');
+        }
+
+        function openTeacherModal() {
+            document.getElementById('teacher-name-input').value = '';
+            document.getElementById('teacher-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('teacher-name-input').focus(), 120);
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacher-modal').classList.add('hidden');
+        }
+
+        // ============================================================
+        // STORAGE & STATE MANAGEMENT
+        // ============================================================
+        const STORAGE_KEY = 'boboiboy_sp932_records_v3';
+        let currentStudentId = null;
+        let currentStudentName = '';
+        let currentStudentClass = '';
+        let currentTeacherName = '';
+        let confirmCallback = null;
+
+        function getRecords() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveRecords(records) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            } catch (e) {
+                showToast('Gagal menyimpan data ke pelayar.', 'error');
+            }
+        }
+
+        // ============================================================
+        // TOAST & CONFIRM MODAL
+        // ============================================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-400',
+                error: 'bg-red-600 text-white border-red-400',
+                warning: 'bg-amber-500 text-boboVoid border-amber-300',
+                info: 'bg-sky-700 text-white border-sky-400'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-sm font-semibold fade-in ${colors[type] || colors.info}`;
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(20px)';
+                el.style.transition = 'all 0.3s ease';
+                setTimeout(() => el.remove(), 300);
+            }, 3200);
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onConfirm;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal(confirmed) {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            if (confirmed && typeof confirmCallback === 'function') {
+                confirmCallback();
+            }
+            confirmCallback = null;
+        }
+
+        // ============================================================
+        // NAVIGATION HELPERS
+        // ============================================================
+        function showView(viewId) {
+            ['view-landing', 'view-notes', 'view-quiz', 'view-teacher'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+
+            const topNav = document.getElementById('top-nav');
+            if (viewId === 'view-landing') {
+                topNav.classList.add('hidden');
+            } else {
+                topNav.classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            showView('view-landing');
+        }
+
+        // ============================================================
+        // STUDENT & TEACHER LOGIN HANDLERS
+        // ============================================================
+        document.getElementById('student-modal-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('student-name-input').value.trim();
+            const classInput = document.getElementById('student-class-input').value.trim();
+            if (!nameInput || !classInput) {
+                showToast('Sila isi nama pelajar dan kelas.', 'warning');
+                return;
+            }
+            currentStudentName = nameInput;
+            currentStudentClass = classInput;
+
+            const now = new Date();
+            const formattedTime = now.toLocaleString('ms-MY', {
+                day: '2-digit', month: '2-digit', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+
+            const records = getRecords();
+            currentStudentId = 'stu_' + Date.now();
+            records.unshift({
+                id: currentStudentId,
+                name: currentStudentName,
+                className: currentStudentClass,
+                character: selectedChar.name,
+                loginTime: formattedTime,
+                status: 'Sedang Belajar',
+                score: null,
+                total: QUIZ_QUESTIONS.length
+            });
+            saveRecords(records);
+
+            document.getElementById('notes-student-name').textContent = currentStudentName;
+            document.getElementById('notes-student-class').textContent = currentStudentClass;
+            document.getElementById('notes-char-name').textContent = selectedChar.name;
+            document.getElementById('notes-char-badge').innerHTML = selectedChar.svg;
+            document.getElementById('nav-user-name').textContent = `${currentStudentName} (${currentStudentClass})`;
+            document.getElementById('nav-user-badge').classList.remove('hidden');
+
+            closeCharModal();
+            showToast(`Selamat datang, ${currentStudentName}! Misi bermula!`, 'success');
+            showView('view-notes');
+        });
+
+        document.getElementById('teacher-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('teacher-name-input').value.trim();
+            if (!nameInput.toLowerCase().startsWith('cikgu')) {
+                showToast('Nama guru mesti bermula dengan perkataan "Cikgu".', 'warning');
+                return;
+            }
+            currentTeacherName = nameInput;
+            document.getElementById('teacher-display-name').textContent = currentTeacherName;
+            document.getElementById('nav-user-name').textContent = currentTeacherName;
+            document.getElementById('nav-user-badge').classList.remove('hidden');
+            closeTeacherModal();
+            renderTeacherDashboard();
+            showView('view-teacher');
+        });
+
+        // ============================================================
+        // INTERACTIVE SLIDER SIMULATION (NOTES PAGE)
+        // ============================================================
+        const simSlider = document.getElementById('sim-angle-slider');
+        simSlider.addEventListener('input', function() {
+            const p = parseInt(this.value, 10);
+            const q = 180 - p;
+            const ext = 180 - q;
+
+            document.getElementById('sim-slider-val').textContent = p + '°';
+            document.getElementById('sim-text-p').textContent = `p = ${p}°`;
+            document.getElementById('sim-text-r').textContent = `r = ${p}°`;
+            document.getElementById('sim-text-q').textContent = `q = ${q}°`;
+            document.getElementById('sim-text-s').textContent = `s = ${q}°`;
+            document.getElementById('sim-text-ext').textContent = `e = ${ext}°`;
+            document.getElementById('sim-formula-int').textContent = `${p}+${q}+${p}+${q}`;
+            document.getElementById('sim-formula-ext').textContent = `q(${q}°) + e(${ext}°)`;
+
+            const skewOffset = (90 - p) * 0.9;
+            const topLeftX = 75 + skewOffset;
+            const topRightX = 235 + skewOffset;
+            document.getElementById('sim-poly').setAttribute('points', `${topLeftX},40 ${topRightX},40 215,145 55,145`);
+        });
+
+        // ============================================================
+        // QUIZ DATA (10 Soalan — Rajah SVG pada S1, S2, S3, S4 & ejaan Adudu)
+        // ============================================================
+        const DIAGRAM_5A = `
+            <svg viewBox="0 0 280 155" class="w-full max-w-[280px] h-auto">
+                <line x1="15" y1="120" x2="265" y2="120" stroke="#94a3b8" stroke-width="2.5"/>
+                <polygon points="85,120 115,35 190,55 245,120" fill="#0c4a6e" fill-opacity="0.65" stroke="#38bdf8" stroke-width="2.5"/>
+                <text x="38" y="108" font-size="13" font-weight="bold" fill="#fca5a5">100°</text>
+                <text x="95" y="112" font-size="13" font-weight="bold" fill="#7dd3fc">x</text>
+                <text x="115" y="55" font-size="13" font-weight="bold" fill="#fde047">y</text>
+                <text x="158" y="72" font-size="13" font-weight="bold" fill="#ffffff">145°</text>
+                <text x="205" y="112" font-size="13" font-weight="bold" fill="#ffffff">52°</text>
+                <text x="15" y="138" font-size="11" font-weight="bold" fill="#cbd5e1">T</text>
+                <text x="80" y="138" font-size="11" font-weight="bold" fill="#cbd5e1">S</text>
+                <text x="242" y="138" font-size="11" font-weight="bold" fill="#cbd5e1">P</text>
+                <text x="112" y="26" font-size="11" font-weight="bold" fill="#cbd5e1">R</text>
+                <text x="193" y="52" font-size="11" font-weight="bold" fill="#cbd5e1">Q</text>
+            </svg>`;
+
+        const DIAGRAM_5B = `
+            <svg viewBox="0 0 280 140" class="w-full max-w-[280px] h-auto">
+                <line x1="15" y1="115" x2="265" y2="115" stroke="#94a3b8" stroke-width="2.5"/>
+                <polygon points="85,115 125,35 235,35 195,115" fill="#312e81" fill-opacity="0.65" stroke="#818cf8" stroke-width="2.5"/>
+                <path d="M 85 115 L 60 115 A 25 25 0 0 1 74 93 Z" fill="#facc15" opacity="0.75"/>
+                <path d="M 85 115 L 96 93 A 25 25 0 0 1 110 115 Z" fill="#38bdf8" opacity="0.75"/>
+                <text x="54" y="103" font-size="13" font-weight="bold" fill="#fde047">y</text>
+                <text x="98" y="104" font-size="13" font-weight="bold" fill="#e0f2fe">x</text>
+                <text x="192" y="55" font-size="13" font-weight="bold" fill="#ffffff">42°</text>
+                <text x="15" y="132" font-size="11" font-weight="bold" fill="#cbd5e1">T</text>
+                <text x="82" y="132" font-size="11" font-weight="bold" fill="#cbd5e1">S</text>
+                <text x="195" y="132" font-size="11" font-weight="bold" fill="#cbd5e1">P</text>
+                <text x="235" y="28" font-size="11" font-weight="bold" fill="#cbd5e1">R</text>
+                <text x="120" y="28" font-size="11" font-weight="bold" fill="#cbd5e1">Q</text>
+            </svg>`;
+
+        const QUIZ_QUESTIONS = [
+            {
+                char: '⚡ Misi BoBoiBoy (Contoh 5a Buku Teks)',
+                type: 'mcq',
+                question: 'Dalam sisi empat PQRS di bawah, PST ialah garis lurus. Hitung nilai sudut pedalaman x.',
+                diagram: DIAGRAM_5A,
+                options: ['60°', '80°', '100°', '180°'],
+                correct: '80°',
+                steps: 'Hasil tambah sudut pedalaman dan sudut peluaran bersebelahan pada garis lurus ialah 180°.\nx + 100° = 180°\nx = 180° − 100° = 80°'
+            },
+            {
+                char: '🤖 Sambungan Misi Ocobot (Contoh 5a)',
+                type: 'number',
+                question: 'Merujuk rajah sisi empat PQRS di bawah (diberi x = 80°), berapakah nilai sudut y?',
+                diagram: DIAGRAM_5A,
+                unit: '°',
+                correct: 83,
+                steps: 'Hasil tambah sudut pedalaman suatu sisi empat ialah 360°.\ny + 80° + 52° + 145° = 360°\ny + 277° = 360°\ny = 360° − 277° = 83°'
+            },
+            {
+                char: '👽 Serangan Adudu & Prob (Contoh 5b Buku Teks)',
+                type: 'mcq',
+                question: 'Adudu menyerang dengan perisai segi empat selari PQRS. Diberi sudut R = 42°. Hitung nilai sudut bertentangan x.',
+                diagram: DIAGRAM_5B,
+                options: ['42°', '48°', '138°', '180°'],
+                correct: '42°',
+                steps: 'Sudut bertentangan dalam segi empat selari adalah sama besar.\nMaka, x = 42°.'
+            },
+            {
+                char: '⏱️ Kuasa Kelajuan Ying (Contoh 5b)',
+                type: 'number',
+                question: 'Merujuk rajah segi empat selari PQRS di bawah (PST garis lurus & x = 42°), berapakah nilai sudut peluaran y?',
+                diagram: DIAGRAM_5B,
+                unit: '°',
+                correct: 138,
+                steps: 'y dan x (42°) berada pada satu garis lurus:\ny + 42° = 180°\ny = 180° − 42° = 138°'
+            },
+            {
+                char: '☕ Kokotiam Tok Abah',
+                type: 'mcq',
+                question: 'Meja berbentuk sisi empat di Kokotiam Tok Abah mempunyai tiga sudut pedalaman iaitu 90°, 90°, dan 115°. Berapakah sudut keempat?',
+                options: ['55°', '65°', '75°', '85°'],
+                correct: '65°',
+                steps: 'Jumlah sudut pedalaman sisi empat = 360°.\nSudut ke-4 = 360° − (90° + 90° + 115°)\n= 360° − 295° = 65°'
+            },
+            {
+                char: '🌸 Graviti Yaya',
+                type: 'mcq',
+                question: 'Berapakah hasil tambah sudut pedalaman dan sudut peluaran yang bersebelahan bagi mana-mana sisi empat?',
+                options: ['90°', '180°', '270°', '360°'],
+                correct: '180°',
+                steps: 'Sudut pedalaman dan sudut peluaran bersebelahan membentuk satu garis lurus, jadi jumlahnya sentiasa 180°.'
+            },
+            {
+                char: '🍫 Makanan Gopal',
+                type: 'number',
+                question: 'Gopal menukar kotak makanannya menjadi sebuah rombus dengan satu sudut pedalaman 75°. Berapakah besar sudut yang bertentangan dengannya?',
+                unit: '°',
+                correct: 75,
+                steps: 'Sama seperti segi empat selari, sudut bertentangan dalam rombus adalah sama besar.\nJadi, sudut bertentangan = 75°.'
+            },
+            {
+                char: '🐺 Harimau Bayang Feng',
+                type: 'mcq',
+                question: 'Sebuah sisi empat mempunyai sudut pedalaman 110°, 85°, 95° dan m. Cari nilai m.',
+                options: ['60°', '70°', '80°', '90°'],
+                correct: '70°',
+                steps: 'm + 110° + 85° + 95° = 360°\nm + 290° = 360°\nm = 360° − 290° = 70°'
+            },
+            {
+                char: '🧑‍🏫 Kebenaran Papa Zola',
+                type: 'mcq',
+                question: 'Sebuah segi empat selari mempunyai sudut pedalaman 120°, 60°, 120° dan n. Cari nilai sudut n.',
+                options: ['50°', '60°', '90°', '120°'],
+                correct: '60°',
+                steps: 'Sudut bertentangan dalam segi empat selari adalah sama besar.\nOleh itu, n = 60°.'
+            },
+            {
+                char: '⭐ Cabaran Akhir Sisi Empat',
+                type: 'number',
+                question: 'Sudut peluaran suatu sisi empat ialah 125°. Berapakah nilai sudut pedalaman yang bersebelahan dengannya?',
+                unit: '°',
+                correct: 55,
+                steps: 'Hasil tambah sudut pedalaman dan sudut peluaran bersebelahan ialah 180°.\nSudut pedalaman = 180° − 125° = 55°.'
+            }
+        ];
+
+        let qIndex = 0;
+        let qScore = 0;
+        let qAnswered = false;
+
+        function startQuiz() {
+            qIndex = 0;
+            qScore = 0;
+            document.getElementById('quiz-active-box').classList.remove('hidden');
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            showView('view-quiz');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            qAnswered = false;
+            const q = QUIZ_QUESTIONS[qIndex];
+            document.getElementById('quiz-progress-text').textContent = `Soalan ${qIndex + 1} / ${QUIZ_QUESTIONS.length}`;
+            document.getElementById('quiz-score-live').textContent = `Skor: ${qScore}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((qIndex + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+            document.getElementById('quiz-char-badge').textContent = q.char;
+            document.getElementById('quiz-question-text').textContent = q.question;
+
+            const diagBox = document.getElementById('quiz-diagram-box');
+            if (q.diagram) {
+                diagBox.innerHTML = q.diagram;
+                diagBox.classList.remove('hidden');
+            } else {
+                diagBox.classList.add('hidden');
+                diagBox.innerHTML = '';
+            }
+
+            const area = document.getElementById('quiz-answer-area');
+            area.innerHTML = '';
+
+            if (q.type === 'mcq') {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'quiz-opt-btn p-4 rounded-2xl border-2 border-sky-400/30 bg-slate-900/80 hover:bg-sky-900/60 hover:border-sky-400 text-left font-bold text-white transition flex items-center justify-between';
+                    btn.innerHTML = `<span>${opt}</span><span class="text-sky-400 text-sm">➜</span>`;
+                    btn.onclick = () => checkMcq(btn, opt, q.correct, q.steps);
+                    grid.appendChild(btn);
+                });
+                area.appendChild(grid);
+            } else {
+                const wrap = document.createElement('div');
+                wrap.className = 'flex flex-col sm:flex-row gap-3 items-stretch sm:items-center';
+                wrap.innerHTML = `
+                    <div class="relative flex-1">
+                        <input id="quiz-num-input" type="number" placeholder="Masukkan nilai sudut..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-sky-400/40 bg-slate-950/85 text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none text-lg font-bold">
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-sky-300 text-lg">${q.unit || ''}</span>
+                    </div>
+                    <button id="quiz-num-submit" class="btn-glow px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-boboVoid font-display font-bold shadow-md">
+                        Semak Jawapan
+                    </button>
+                `;
+                area.appendChild(wrap);
+                document.getElementById('quiz-num-submit').onclick = () => checkNumber(q.correct, q.steps);
+            }
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function checkMcq(clickedBtn, selected, correct, steps) {
+            if (qAnswered) return;
+            qAnswered = true;
+            const isRight = selected === correct;
+            document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent.includes(correct)) {
+                    b.className = 'quiz-opt-btn p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-950/80 text-emerald-200 font-bold flex items-center justify-between';
+                } else if (b === clickedBtn && !isRight) {
+                    b.className = 'quiz-opt-btn p-4 rounded-2xl border-2 border-red-400 bg-red-950/80 text-red-200 font-bold flex items-center justify-between';
+                } else {
+                    b.classList.add('opacity-45');
+                }
+            });
+            showQuizFeedback(isRight, steps);
+        }
+
+        function checkNumber(correct, steps) {
+            if (qAnswered) return;
+            const input = document.getElementById('quiz-num-input');
+            const val = parseInt(input.value, 10);
+            if (isNaN(val)) {
+                showToast('Sila masukkan nombor jawapan anda.', 'warning');
+                return;
+            }
+            qAnswered = true;
+            input.disabled = true;
+            document.getElementById('quiz-num-submit').disabled = true;
+            showQuizFeedback(val === correct, steps);
+        }
+
+        function showQuizFeedback(isRight, steps) {
+            if (isRight) qScore++;
+            document.getElementById('quiz-score-live').textContent = `Skor: ${qScore}`;
+            const box = document.getElementById('quiz-feedback');
+            const title = document.getElementById('quiz-feedback-title');
+            const stepsEl = document.getElementById('quiz-feedback-steps');
+
+            box.classList.remove('hidden', 'bg-emerald-950/70', 'border-emerald-400', 'bg-red-950/70', 'border-red-400');
+            if (isRight) {
+                box.classList.add('bg-emerald-950/70', 'border-emerald-400');
+                title.className = 'font-display font-bold text-base mb-1 text-emerald-300';
+                title.textContent = '✅ Terbaik! Jawapan Anda Betul!';
+            } else {
+                box.classList.add('bg-red-950/70', 'border-red-400');
+                title.className = 'font-display font-bold text-base mb-1 text-red-300';
+                title.textContent = '❌ Kurang Tepat. Jom tengok langkah penyelesaian:';
+            }
+            stepsEl.textContent = steps;
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = (qIndex === QUIZ_QUESTIONS.length - 1) ? 'Lihat Keputusan 🏆' : 'Soalan Seterusnya →';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (qIndex < QUIZ_QUESTIONS.length - 1) {
+                qIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            const total = QUIZ_QUESTIONS.length;
+            const percent = Math.round((qScore / total) * 100);
+
+            if (currentStudentId) {
+                const records = getRecords();
+                const idx = records.findIndex(r => r.id === currentStudentId);
+                if (idx !== -1) {
+                    records[idx].status = 'Selesai Kuiz';
+                    records[idx].score = qScore;
+                    records[idx].total = total;
+                    saveRecords(records);
+                }
+            }
+
+            // Mesej dinamik mengikut markah 0-3, 4-8, 9-10
+            let badge = 'Anda perlu tingkatkan lagi! Belajar lagi ya, jangan putus asa.';
+            if (qScore >= 9) {
+                badge = 'TAHNIAH ANDA BERJAYA!';
+            } else if (qScore >= 4) {
+                badge = 'Tahniah! Tingkatkan usaha anda untuk markah lebih cemerlang.';
+            }
+
+            // Papar nama sebenar pelajar dan ikon watak pilihan (TIADA 'Ejen BoBoiBoy')
+            document.getElementById('result-char-icon').innerHTML = selectedChar.svg;
+            document.getElementById('result-student-name').textContent = currentStudentName || 'Pelajar';
+            document.getElementById('result-badge-title').textContent = badge;
+            document.getElementById('result-score-text').textContent = `${qScore} / ${total}`;
+            document.getElementById('result-percent-text').textContent = `${percent}%`;
+            document.getElementById('result-student-msg').textContent = 'Rekod markah anda telah disimpan untuk semakan guru.';
+
+            document.getElementById('quiz-active-box').classList.add('hidden');
+            document.getElementById('quiz-result-box').classList.remove('hidden');
+            showToast('Markah kuiz berjaya direkodkan!', 'success');
+        }
+
+        // ============================================================
+        // TEACHER DASHBOARD
+        // ============================================================
+        function renderTeacherDashboard(filterText = '') {
+            const records = getRecords();
+            const q = filterText.toLowerCase();
+            const filtered = records.filter(r =>
+                r.name.toLowerCase().includes(q) ||
+                (r.className || '').toLowerCase().includes(q) ||
+                (r.character || '').toLowerCase().includes(q)
+            );
+
+            const total = records.length;
+            const completed = records.filter(r => r.score !== null).length;
+            let avg = 0;
+            if (completed > 0) {
+                const sumPct = records
+                    .filter(r => r.score !== null)
+                    .reduce((acc, r) => acc + ((r.score / (r.total || 10)) * 100), 0);
+                avg = Math.round(sumPct / completed);
+            }
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-completed').textContent = completed;
+            document.getElementById('stat-average').textContent = `${avg}%`;
+
+            const tbody = document.getElementById('teacher-table-body');
+            const emptyMsg = document.getElementById('teacher-empty-msg');
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+            emptyMsg.classList.add('hidden');
+
+            filtered.forEach((rec, i) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-sky-900/35 transition';
+                const statusBadge = rec.score !== null
+                    ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold">Selesai Kuiz</span>`
+                    : `<span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold">Sedang Belajar</span>`;
+                const scoreText = rec.score !== null
+                    ? `<span class="font-display font-bold text-boboGold">${rec.score}/${rec.total} (${Math.round((rec.score/rec.total)*100)}%)</span>`
+                    : `<span class="text-slate-400 text-xs">—</span>`;
+
+                tr.innerHTML = `
+                    <td class="px-4 py-3 text-sky-300/80 font-medium">${i + 1}</td>
+                    <td class="px-4 py-3 font-bold text-white">${escapeHtml(rec.name)}</td>
+                    <td class="px-4 py-3 text-sky-200">${escapeHtml(rec.className || '—')}</td>
+                    <td class="px-4 py-3 text-sky-300 font-semibold">${escapeHtml(rec.character || '—')}</td>
+                    <td class="px-4 py-3 text-slate-300 text-xs">${rec.loginTime}</td>
+                    <td class="px-4 py-3">${statusBadge}</td>
+                    <td class="px-4 py-3 text-right">${scoreText}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function exportCSV() {
+            const records = getRecords();
+            if (records.length === 0) {
+                showToast('Tiada rekod untuk dieksport.', 'warning');
+                return;
+            }
+            const headers = ['Nama Pelajar', 'Kelas', 'Watak', 'Masa Log Masuk', 'Status', 'Markah', 'Jumlah Soalan'];
+            const rows = records.map(r => [
+                `"${(r.name || '').replace(/"/g, '""')}"`,
+                `"${(r.className || '').replace(/"/g, '""')}"`,
+                `"${(r.character || '').replace(/"/g, '""')}"`,
+                `"${(r.loginTime || '').replace(/"/g, '""')}"`,
+                `"${r.status}"`,
+                r.score === null ? '' : r.score,
+                r.total || 10
+            ]);
+            const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'rekod_misi_sudut_sp932.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Fail CSV berjaya dimuat turun!', 'success');
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        document.getElementById('teacher-search').addEventListener('input', function() {
+            renderTeacherDashboard(this.value);
+        });
+
+        function promptResetRecords() {
+            openConfirmModal(
+                'Reset Semua Rekod Pelajar?',
+                'Semua rekod kehadiran dan markah kuiz dalam pelayar ini akan dipadam secara kekal.',
+                () => {
+                    localStorage.removeItem(STORAGE_KEY);
+                    renderTeacherDashboard();
+                    showToast('Semua rekod pelajar telah dipadam.', 'info');
+                }
+            );
+        }
+
+        // Initialize 10 character buttons on load
+        renderCharGrid();
+    </script>
+</body>
+</html>
